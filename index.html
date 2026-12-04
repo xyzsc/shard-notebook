@@ -77,9 +77,10 @@ body.curve #screen{border-radius:22px/26px;box-shadow:inset 0 0 60px rgba(0,0,0,
 #crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,calc(var(--scan) * .55)) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 #crt::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,var(--vig)) 100%)}
 #noise{position:absolute;inset:0;opacity:var(--noise);mix-blend-mode:screen;background-size:180px 180px}
-body.flicker #screen{animation:flick 6s infinite steps(1)}
-@keyframes flick{0%,100%{opacity:1}47%{opacity:.96}48%{opacity:1}73%{opacity:.98}74%{opacity:1}}
-body:not(.crt) #crt{display:none}
+body.flicker #crt{animation:flick 6s infinite steps(1)}
+@keyframes flick{0%,100%{background-color:transparent}47%{background-color:rgba(0,0,0,.05)}48%{background-color:transparent}73%{background-color:rgba(0,0,0,.025)}74%{background-color:transparent}}
+body:not(.crt):not(.flicker) #crt{display:none}
+body:not(.crt) #crt::before,body:not(.crt) #crt::after{display:none}
 
 /* ---------- status strip ---------- */
 #status{display:flex;align-items:center;gap:14px;padding:6px max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);font:400 13px var(--ui);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;white-space:nowrap}
